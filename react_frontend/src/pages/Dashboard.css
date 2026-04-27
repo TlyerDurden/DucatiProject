@@ -1,0 +1,156 @@
+.dashboard-container {
+  min-height: 100vh;
+}
+
+.dashboard {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── TAB TOGGLE ── */
+.toggle-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.toggle {
+  position: relative;
+  display: flex;
+  border: 1px solid var(--border-medium);
+  border-radius: 50px;
+  overflow: hidden;
+  background: rgba(20, 20, 22, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.toggle-item {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  padding: 14px 40px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-med);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.toggle-item.active {
+  color: var(--text-primary);
+}
+
+.toggle-item:hover:not(.active) {
+  color: var(--text-primary);
+}
+
+.toggle-bg {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 50px;
+  background: var(--ducati-red);
+  transition: left var(--transition-med), width var(--transition-med);
+  box-shadow: 0 0 20px var(--ducati-red-glow);
+  left: 0;
+  width: 33.33%;
+}
+
+/* ── PROFILE ── */
+.profile {
+  text-align: center;
+  margin-top: 40px;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.profile-name {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.profile-subtitle {
+  font-size: 13px;
+  color: var(--ducati-red);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0.9;
+}
+
+.info-icon {
+  font-size: 14px;
+  color: var(--ducati-red);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.info-icon:hover {
+  transform: scale(1.2);
+}
+
+.profile-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-family);
+  letter-spacing: 1px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+}
+
+.btn-profile,
+.btn-leaderboard {
+  background: var(--ducati-red);
+  color: var(--text-primary);
+  box-shadow: 0 4px 18px rgba(225, 6, 0, 0.25);
+}
+
+.btn-profile:hover,
+.btn-leaderboard:hover {
+  background: var(--ducati-red-bright);
+  box-shadow: 0 6px 24px rgba(225, 6, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 0 16px 60px;
+  }
+
+  .toggle-item {
+    padding: 12px 24px;
+    font-size: 11px;
+  }
+
+  .profile-name {
+    font-size: 26px;
+  }
+
+  .profile-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
