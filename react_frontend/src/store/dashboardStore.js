@@ -15,14 +15,15 @@ export const useDashboardStore = create((set) => ({
   error: null,
 
   fetchProfile: async () => {
-    set({ loading: true });
+    set({ loading: true, error: null });
     try {
       const response = await axios.get(`${API_URL}/users/profile/me/`, {
         headers: getHeaders(),
       });
       set({ profile: response.data, loading: false });
     } catch (error) {
-      set({ error: error.message, loading: false });
+      const errorMsg = error.response?.data?.detail || error.message || 'Failed to load profile';
+      set({ error: errorMsg, loading: false });
     }
   },
 

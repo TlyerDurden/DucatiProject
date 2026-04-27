@@ -13,11 +13,20 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+
+    if (!email.trim()) {
+      setError('Email is required');
+      return;
+    }
+
+    if (!password.trim()) {
+      setError('Password is required');
+      return;
+    }
+
     const success = await login(email, password);
     if (success) {
       navigate('/dashboard');
-    } else {
-      setError('Invalid email or password');
     }
   };
 

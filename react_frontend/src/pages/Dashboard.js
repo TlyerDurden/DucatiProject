@@ -6,13 +6,13 @@ import { useDashboardStore } from '../store/dashboardStore';
 import './Dashboard.css';
 
 export default function Dashboard() {
-  const { profile, activities, fetchProfile, fetchActivities } = useDashboardStore();
+  const { profile, activities, loading, error, fetchProfile, fetchActivities } = useDashboardStore();
   const [activeTab, setActiveTab] = useState('progress');
 
   useEffect(() => {
     fetchProfile();
     fetchActivities();
-  }, []);
+  }, [fetchProfile, fetchActivities]);
 
   return (
     <div className="dashboard-container">
@@ -44,33 +44,56 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Profile Header */}
-        <section className="profile">
-          <h1 className="profile-name">{profile?.full_name || 'Loading...'}</h1>
-          <p className="profile-subtitle">
-            So, how do points work?
-            <span className="info-icon" aria-label="Points info">
-              <i className="fas fa-info-circle"></i>
-            </span>
-          </p>
+        {/* Loading State */}
+        {loading && (
+          <div className="loading-container">
+            <div className="spinner"></div>
+            <p>Loading your profile...</p>
+          </div>
+        )}
 
-          <div className="profile-buttons">
-            <button className="btn btn-profile">
-              <i className="fas fa-user"></i>
-              PROFILE
-            </button>
-            <button className="btn btn-leaderboard">
-              <i className="fas fa-chart-bar"></i>
-              LEADERBOARDS
+        {/* Error State */}
+        {error && (
+          <div className="error-container">
+            <p>Error loading profile: {error}</p>
+            <button onClick={() => fetchProfile()} className="btn btn-primary">
+              Retry
             </button>
           </div>
-        </section>
+        )}
 
-        {/* Score Ring */}
-        <ScoreRing points={profile?.points || 0} level={profile?.level || 1} />
+        {/* Profile Content */}
+        {!loading && profile && (
+          <>
+            {/* Profile Header */}
+            <section className="profile">
+              <h1 className="profile-name">{profile.full_name}</h1>
+              <p className="profile-subtitle">
+                So, how do points work?
+                <span className="info-icon" aria-label="Points info">
+                  <i className="fas fa-info-circle"></i>
+                </span>
+              </p>
 
-        {/* Progress Chart */}
-        <ProgressChart />
+              <div className="profile-buttons">
+                <button className="btn btn-profile">
+                  <i className="fas fa-user"></i>
+                  PROFILE
+                </button>
+                <button className="btn btn-leaderboard">
+                  <i className="fas fa-chart-bar"></i>
+                  LEADERBOARDS
+                </button>
+              </div>
+            </section>
+
+            {/* Score Ring */}
+            <ScoreRing points={profile.points || 0} level={profile.level || 1} />
+
+            {/* Progress Chart */}
+            <ProgressChart />
+          </>
+        )}
       </main>
     </div>
   );

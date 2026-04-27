@@ -29,14 +29,20 @@ export const useAuthStore = create((set) => ({
   signup: async (email, password, fullName) => {
     set({ loading: true, error: null });
     try {
-      await axios.post(`${API_URL}/users/signup/register/`, {
+      const response = await axios.post(`${API_URL}/users/signup/register/`, {
         email,
         password,
         full_name: fullName,
       });
+      set({ loading: false });
       return true;
     } catch (error) {
-      set({ error: error.response?.data?.email?.[0] || 'Signup failed', loading: false });
+      const errorMsg = error.response?.data?.email?.[0] || 
+                       error.response?.data?.password?.[0] ||
+                       error.response?.data?.full_name?.[0] ||
+                       error.response?.data?.detail ||
+                       'Signup failed';
+      set({ error: errorMsg, loading: false });
       return false;
     }
   },

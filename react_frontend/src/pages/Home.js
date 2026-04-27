@@ -27,18 +27,86 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="hero">
+        <div className="hero-background">
+          <div className="hero-gradient-1"></div>
+          <div className="hero-gradient-2"></div>
+          <div className="hero-particles"></div>
+        </div>
+        
         <div className="hero-content">
-          <h1 className="hero-title">Master the Art of Riding</h1>
+          <div className="hero-badge">
+            <i className="fas fa-star"></i>
+            <span>Join 50,000+ Riders Worldwide</span>
+          </div>
+          
+          <h1 className="hero-title">
+            Master the Art of <span className="highlight">Riding</span>
+          </h1>
+          
           <p className="hero-subtitle">
-            Join Ducati Academy and become a better rider. Learn from experts, practice in real-world scenarios, and track your progress.
+            Become a confident, skilled rider with our comprehensive training platform. Learn from industry experts, practice real-world scenarios, and track your progress with advanced analytics.
           </p>
+
+          <div className="hero-stats">
+            <div className="hero-stat">
+              <div className="stat-icon">
+                <i className="fas fa-book"></i>
+              </div>
+              <div className="stat-info">
+                <div className="stat-number">150+</div>
+                <div className="stat-label">Training Modules</div>
+              </div>
+            </div>
+            <div className="hero-stat">
+              <div className="stat-icon">
+                <i className="fas fa-users"></i>
+              </div>
+              <div className="stat-info">
+                <div className="stat-number">50K+</div>
+                <div className="stat-label">Active Riders</div>
+              </div>
+            </div>
+            <div className="hero-stat">
+              <div className="stat-icon">
+                <i className="fas fa-trophy"></i>
+              </div>
+              <div className="stat-info">
+                <div className="stat-number">98%</div>
+                <div className="stat-label">Success Rate</div>
+              </div>
+            </div>
+          </div>
+
           <div className="hero-buttons">
-            <button className="btn btn-primary" onClick={() => navigate('/signup')}>
-              GET STARTED
+            <button className="btn btn-primary btn-large" onClick={() => navigate('/signup')}>
+              <i className="fas fa-rocket"></i>
+              GET STARTED FREE
             </button>
-            <button className="btn btn-secondary" onClick={() => navigate('/login')}>
-              ALREADY A MEMBER?
+            <button className="btn btn-secondary btn-large" onClick={() => navigate('/login')}>
+              <i className="fas fa-sign-in-alt"></i>
+              SIGN IN
             </button>
+          </div>
+
+          <div className="hero-features">
+            <div className="feature-item">
+              <i className="fas fa-check-circle"></i>
+              <span>No credit card required</span>
+            </div>
+            <div className="feature-item">
+              <i className="fas fa-check-circle"></i>
+              <span>14-day free trial</span>
+            </div>
+            <div className="feature-item">
+              <i className="fas fa-check-circle"></i>
+              <span>Cancel anytime</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-image">
+          <div className="hero-image-placeholder">
+            <i className="fas fa-motorcycle"></i>
           </div>
         </div>
       </section>
