@@ -1,0 +1,750 @@
+.home-container {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+/* ── NAVBAR ── */
+.home-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(11, 11, 13, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-image {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(225, 6, 0, 0.2));
+  transition: transform var(--transition-fast);
+}
+
+.logo-image:hover {
+  transform: scale(1.05);
+}
+
+.brand {
+  font-family: 'Univers LT Std', sans-serif;
+  font-weight: 950;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  color: var(--ducati-red);
+  text-transform: uppercase;
+}
+
+.nav-right {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-nav {
+  padding: 10px 24px;
+  background: transparent;
+  border: 1px solid var(--ducati-red);
+  color: var(--ducati-red);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+}
+
+.btn-nav:hover {
+  background: var(--ducati-red);
+  color: var(--text-primary);
+}
+
+.btn-nav.btn-signup {
+  background: var(--ducati-red);
+  color: var(--text-primary);
+  border-color: var(--ducati-red);
+}
+
+.btn-nav.btn-signup:hover {
+  background: var(--ducati-red-bright);
+  border-color: var(--ducati-red-bright);
+}
+
+/* ── HERO SECTION ── */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 64px);
+  padding: 60px 40px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(225, 6, 0, 0.1) 0%, transparent 100%);
+}
+
+.hero-content {
+  max-width: 700px;
+  animation: fadeInUp 0.8s ease;
+}
+
+.hero-title {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 40px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  font-family: var(--font-family);
+}
+
+.btn-primary {
+  background: var(--ducati-red);
+  color: var(--text-primary);
+  box-shadow: 0 4px 18px rgba(225, 6, 0, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--ducati-red-bright);
+  box-shadow: 0 6px 24px rgba(225, 6, 0, 0.35);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--ducati-red);
+  color: var(--ducati-red);
+}
+
+.btn-secondary:hover {
+  background: var(--ducati-red);
+  color: var(--text-primary);
+}
+
+.btn-large {
+  padding: 16px 48px;
+  font-size: 14px;
+}
+
+/* ── FEATURES SECTION ── */
+.features {
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 42px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 60px;
+  letter-spacing: -0.5px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+  padding: 40px 30px;
+  text-align: center;
+  transition: all var(--transition-fast);
+  animation: fadeInUp 0.6s ease both;
+}
+
+.feature-card:hover {
+  border-color: var(--ducati-red);
+  box-shadow: 0 8px 32px rgba(225, 6, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  font-size: 48px;
+  color: var(--ducati-red);
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── STATS SECTION ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stat-item {
+  animation: fadeInUp 0.7s ease both;
+}
+
+.stat-number {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--ducati-red);
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ── TESTIMONIALS SECTION ── */
+.testimonials {
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.testimonial-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+  padding: 30px;
+  transition: all var(--transition-fast);
+  animation: fadeInUp 0.8s ease both;
+}
+
+.testimonial-card:hover {
+  border-color: var(--ducati-red);
+  box-shadow: 0 8px 32px rgba(225, 6, 0, 0.1);
+}
+
+.stars {
+  color: var(--ducati-red);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.stars i {
+  margin-right: 4px;
+}
+
+.testimonial-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.testimonial-author {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ── CTA SECTION ── */
+.cta {
+  padding: 80px 40px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(225, 6, 0, 0.15) 0%, transparent 100%);
+}
+
+.cta h2 {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.cta p {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-subtle);
+  padding: 60px 40px 30px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+}
+
+.footer-section h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color var(--transition-fast);
+}
+
+.footer-section a:hover {
+  color: var(--ducati-red);
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 30px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+}
+
+.social-links a {
+  color: var(--text-secondary);
+  font-size: 18px;
+  transition: color var(--transition-fast);
+}
+
+.social-links a:hover {
+  color: var(--ducati-red);
+}
+
+/* ── HOW IT WORKS SECTION ── */
+.how-it-works {
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.steps-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.step {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  min-width: 200px;
+  animation: fadeInUp 0.6s ease both;
+  transition: all var(--transition-fast);
+}
+
+.step:hover {
+  border-color: var(--ducati-red);
+  box-shadow: 0 8px 32px rgba(225, 6, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: var(--ducati-red);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 auto 16px;
+}
+
+.step h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.step p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.step-arrow {
+  font-size: 24px;
+  color: var(--ducati-red);
+  display: flex;
+  align-items: center;
+}
+
+/* ── PRICING SECTION ── */
+.pricing {
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.pricing-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+  padding: 40px 30px;
+  text-align: center;
+  position: relative;
+  transition: all var(--transition-fast);
+  animation: fadeInUp 0.7s ease both;
+}
+
+.pricing-card:hover {
+  border-color: var(--ducati-red);
+  box-shadow: 0 12px 40px rgba(225, 6, 0, 0.15);
+  transform: translateY(-8px);
+}
+
+.pricing-card.featured {
+  border-color: var(--ducati-red);
+  box-shadow: 0 12px 40px rgba(225, 6, 0, 0.2);
+  transform: scale(1.05);
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ducati-red);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.pricing-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.price {
+  margin-bottom: 30px;
+}
+
+.currency {
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
+.amount {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--ducati-red);
+}
+
+.period {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.features-list {
+  list-style: none;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.features-list li {
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.features-list li:last-child {
+  border-bottom: none;
+}
+
+.features-list i {
+  color: var(--ducati-red);
+  margin-right: 10px;
+  width: 16px;
+}
+
+.features-list i.fa-times {
+  color: var(--text-muted);
+}
+
+/* ── FAQ SECTION ── */
+.faq {
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.faq-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+  padding: 30px;
+  animation: fadeInUp 0.8s ease both;
+  transition: all var(--transition-fast);
+}
+
+.faq-item:hover {
+  border-color: var(--ducati-red);
+  box-shadow: 0 8px 32px rgba(225, 6, 0, 0.1);
+}
+
+.faq-item h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.faq-item p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── NEWSLETTER SECTION ── */
+.newsletter {
+  padding: 80px 40px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(225, 6, 0, 0.15) 0%, transparent 100%);
+}
+
+.newsletter h2 {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.newsletter p {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 250px;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-medium);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 14px;
+  transition: border-color var(--transition-fast);
+}
+
+.newsletter-form input:focus {
+  outline: none;
+  border-color: var(--ducati-red);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.newsletter-form input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .home-navbar {
+    padding: 0 20px;
+  }
+
+  .logo-container {
+    gap: 8px;
+  }
+
+  .logo-image {
+    height: 36px;
+  }
+
+  .brand {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 40px 20px;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .features,
+  .stats,
+  .testimonials,
+  .cta,
+  .how-it-works,
+  .pricing,
+  .faq,
+  .newsletter {
+    padding: 60px 20px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+
+  .stat-number {
+    font-size: 36px;
+  }
+
+  .nav-right {
+    gap: 8px;
+  }
+
+  .btn-nav {
+    padding: 8px 16px;
+    font-size: 11px;
+  }
+
+  .steps-container {
+    flex-direction: column;
+  }
+
+  .step-arrow {
+    transform: rotate(90deg);
+    margin: 10px 0;
+  }
+
+  .pricing-card.featured {
+    transform: scale(1);
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-form input {
+    min-width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
