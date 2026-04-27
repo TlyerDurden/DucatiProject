@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ducati Academy — Dashboard</title>
+  <meta name="description" content="Ducati Academy rider dashboard — track your progress, points, and level.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.cdnfonts.com/css/univers-lt-std" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ─── TOP NAVBAR ─── -->
+  <nav class="navbar" id="main-nav">
+    <div class="nav-left">
+      <img src="Assets/ducati-logo.png" alt="Ducati Logo" class="brand-logo">
+      <span class="brand">DUCATI BENGALURU</span>
+    </div>
+
+    <div class="nav-center" id="nav-links">
+      <a href="#" class="nav-link active" id="nav-dashboard">Dashboard</a>
+      <a href="#" class="nav-link" id="nav-sections">Sections</a>
+      <a href="#" class="nav-link" id="nav-situations">Situations</a>
+      <a href="#" class="nav-link" id="nav-simulation">Simulation</a>
+      <a href="#" class="nav-link" id="nav-progress">Progress</a>
+    </div>
+
+    <div class="nav-right">
+      <button class="icon-btn" id="search-btn" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </button>
+      <button class="icon-btn" id="notif-btn" aria-label="Notifications">
+        <i class="fas fa-bell"></i>
+      </button>
+      <button class="icon-btn" id="user-btn" aria-label="Account">
+        <i class="fas fa-user"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <main class="dashboard">
+
+    <!-- ─── TAB TOGGLE ─── -->
+    <div class="toggle-container">
+      <div class="toggle" id="tab-toggle">
+        <span class="toggle-item" data-tab="latest" id="tab-latest">LATEST</span>
+        <span class="toggle-item" data-tab="sections" id="tab-sections">SECTIONS</span>
+        <span class="toggle-item active" data-tab="progress" id="tab-progress">PROGRESS</span>
+        <div class="toggle-bg" id="toggle-bg"></div>
+      </div>
+    </div>
+
+    <!-- ─── PROFILE HEADER ─── -->
+    <section class="profile" id="profile-section">
+      <h1 class="profile-name" id="profile-name">Robin Botelho</h1>
+      <p class="profile-subtitle" id="points-info">
+        So, how do points work?
+        <span class="info-icon" id="info-tooltip" aria-label="Points info">
+          <i class="fas fa-info-circle"></i>
+        </span>
+      </p>
+
+      <div class="profile-buttons">
+        <button class="btn btn-profile" id="btn-profile">
+          <i class="fas fa-user"></i>
+          PROFILE
+        </button>
+        <button class="btn btn-leaderboard" id="btn-leaderboard">
+          <i class="fas fa-chart-bar"></i>
+          LEADERBOARDS
+        </button>
+      </div>
+    </section>
+
+    <!-- ─── SCORE RING ─── -->
+    <section class="performance" id="performance-section">
+      <div class="score-ring-wrapper">
+        <div class="score-ring" id="score-ring">
+          <svg class="ring-svg" viewBox="0 0 240 240">
+            <circle class="ring-track" cx="120" cy="120" r="108" />
+            <circle class="ring-fill" cx="120" cy="120" r="108" id="ring-fill" />
+          </svg>
+          <div class="score-content">
+            <span class="score-label">TOTAL POINTS</span>
+            <span class="score-value" id="score-value">4,847</span>
+          </div>
+        </div>
+
+        <div class="connector-line"></div>
+
+        <div class="level-badge" id="level-badge">
+          <span class="level-label">LEVEL</span>
+          <span class="level-value" id="level-value">2</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PROGRESS CHART ─── -->
+    <section class="chart-section" id="chart-section">
+      <div class="chart-wrapper">
+        <div class="y-axis" id="y-axis">
+          <span>100</span>
+          <span>90</span>
+          <span>80</span>
+          <span>70</span>
+          <span>60</span>
+          <span>50</span>
+        </div>
+        <div class="chart-area">
+          <canvas id="graph"></canvas>
+          <div class="chart-tooltip" id="chart-tooltip">
+            <span class="tooltip-val" id="tooltip-val">93%</span>
+          </div>
+          <div class="chart-marker" id="chart-marker"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
